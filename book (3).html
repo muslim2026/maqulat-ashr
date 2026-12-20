@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المقولات العشر — تلخيص الطالب عبد الصمد الداغور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2fbfa0;--bar:74px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0a0f0e;color:#eee;font-family:"Amiri","Noto Naskh Arabic",serif;overflow:hidden}
+#stage{position:fixed;inset:0 0 var(--bar) 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#paper{position:relative;transform-origin:center center;transition:transform .6s cubic-bezier(.25,.7,.3,1),filter .45s ease;will-change:transform,filter}
+#paper img{width:100%;height:100%;display:block;border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.hl{position:absolute;border-radius:4px;pointer-events:none;display:none}
+.hl.line{background:rgba(255,214,102,.38);box-shadow:inset 0 0 0 1px rgba(214,168,40,.45);border-radius:4px}
+.hl.word{background:rgba(176,112,16,.55);box-shadow:inset 0 -2px 0 rgba(120,72,6,.95);border-radius:3px}
+
+#hint{position:fixed;inset:auto 0 var(--bar) 0;text-align:center;color:#7e9a92;font-size:14px;padding:6px}
+#top{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:13px;color:#8fa79f;z-index:20;pointer-events:none}
+#top .idx{pointer-events:auto;margin-inline-start:auto;background:rgba(255,210,122,.18);border:1px solid rgba(255,210,122,.4);color:#ffe6b8;border-radius:9px;padding:6px 12px;font-family:inherit;font-size:13px;cursor:pointer}
+#index{position:fixed;inset:0 0 var(--bar) 0;background:rgba(6,10,9,.95);transform:translateY(-102%);
+  transition:transform .3s ease;z-index:40;display:flex;flex-direction:column;padding:14px 16px;overflow:auto}
+body.paused #index{transform:translateY(0)}
+#index h3{margin:2px 0 10px;font-size:19px;color:#cfe8e0;font-weight:400}
+#index .item{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:9px;margin-bottom:7px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:16px}
+#index .item.now{border-color:rgba(47,191,160,.7);background:rgba(47,191,160,.12)}
+#index .item.off{opacity:.45}
+#index .item small{margin-inline-start:auto;color:#9fb4ad;font-size:12px}
+#bar{position:fixed;inset:auto 0 0 0;height:var(--bar);background:linear-gradient(180deg,#131a18,#080d0c);
+  border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px 10px}
+#row1{display:flex;align-items:center;gap:6px;justify-content:center;overflow-x:auto}
+#bar button{background:rgba(255,255,255,.07);color:#eaeae2;border:1px solid rgba(255,255,255,.12);border-radius:9px;
+  padding:7px 9px;font-family:inherit;font-size:13px;cursor:pointer;flex:0 0 auto;min-width:38px}
+#bar button.play{background:var(--teal);color:#04211b;font-weight:700;min-width:46px}
+#bar button.idx{background:rgba(255,210,122,.16);border-color:rgba(255,210,122,.35)}
+#track{position:relative;height:6px;background:rgba(255,255,255,.13);border-radius:99px;margin:0 4px;cursor:pointer}
+#fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#2fbfa0,#7fd8c4);border-radius:99px}
+#time{font-size:12px;color:#b9c2bd;text-align:center;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-12px);background:rgba(12,20,18,.94);color:#eafff7;
+  border:1px solid rgba(127,216,196,.45);padding:7px 16px;border-radius:99px;font-size:15px;opacity:0;
+  transition:opacity .2s,transform .2s;pointer-events:none;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (orientation:portrait){#row1{gap:4px}button{padding:6px 7px;font-size:12px}#play{padding:8px 14px}}
+@media (orientation:landscape){:root{--bar:62px}#bar{flex-direction:row;align-items:center;gap:10px;padding:0 12px}#row1{flex:0 0 auto}#track{flex:1}#time{min-width:86px}}
+#board{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:calc(var(--bar) + 8px) 12px calc(var(--bar) + 8px)}
+#board.on{display:flex}
+#boardFrame{position:relative;width:96vw;height:100%;padding:18px;border-radius:16px;
+  background-image:url(board-wood3.webp);background-size:cover;background-position:center;background-repeat:no-repeat;
+  box-shadow:0 26px 70px rgba(0,0,0,.75)}
+#boardIn{position:relative;width:100%;height:100%;overflow:hidden;padding:12px 24px;border-radius:6px;
+  background-image:linear-gradient(rgba(6,14,12,.10),rgba(6,14,12,.10)),url(board-slate3.webp);
+  background-size:cover;background-position:center;
+  box-shadow:inset 0 0 70px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.35);
+  display:grid;grid-template-rows:1fr auto;gap:4px 0}
+#cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;min-height:0;overflow:hidden}
+#colR,#colL{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+body.boardon #stage{filter:blur(9px) brightness(.42) saturate(.7)}
+#bar{z-index:60}
+.b{position:relative;color:#f4f1e6;font-size:19px;line-height:1.4;margin:0;
+  text-shadow:0 0 1px rgba(255,255,255,.30),0 1px 0 rgba(0,0,0,.35)}
+.b-h{color:#fffdf3;font-weight:700;font-size:24px;border-bottom:1px solid rgba(244,241,230,.30);padding-bottom:3px}
+.b-d{color:#f0ede0}
+.b-p{color:#dfe6da}
+.b-e{color:#ffe6a8}
+.b-g{color:#ffe6a8;padding:0}
+.dia{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0}
+.dia .row{display:flex;align-items:center;gap:14px;direction:rtl}
+.dia .circ{width:92px;height:92px;border:2px solid rgba(255,230,168,.75);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff3cf;text-align:center;line-height:1.2}
+.dia .no{font-size:28px;color:#ff9f8a}
+.dia .cap{font-size:19px;color:#e8e2cf;text-align:center;line-height:1.4}
+.tree{display:flex;flex-direction:column;align-items:center;direction:rtl;color:#f2efe2;font-size:22px;line-height:1.25}
+.tree .troot{font-size:23px;font-weight:700;color:#fffdf3;border:1.5px solid rgba(255,230,168,.6);border-radius:9px;padding:2px 20px;background:rgba(255,230,168,.07)}
+.tree .stem{width:1.5px;height:11px;background:rgba(255,230,168,.55)}
+.tree .tcols{display:flex;gap:74px;position:relative;padding-top:11px;width:100%;justify-content:center}
+.tree .tcols:before{content:'';position:absolute;top:0;right:15%;left:15%;height:1.5px;background:rgba(255,230,168,.55)}
+.tree .tbranch{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:11px}
+.tree .tbranch:before{content:'';position:absolute;top:0;width:1.5px;height:11px;background:rgba(255,230,168,.55)}
+.tree .tb{font-size:23px;font-weight:700;color:#ffe6a8}
+.tree ul{list-style:none;margin:0;padding:0;display:flex;gap:6px 8px}
+.tree li{color:#f2efe2;border:1px dashed rgba(244,241,230,.35);border-radius:6px;padding:0 10px;white-space:nowrap}
+.tree .g3{display:grid;grid-template-columns:repeat(3,auto)}
+@media (orientation:portrait){
+  #cols{grid-template-columns:1fr;gap:6px}
+  .b{font-size:17px}
+  .b-h{font-size:20px}
+  .tree{font-size:18px}
+  .tree .troot{font-size:19px}
+  .tree .tb{font-size:19px}
+  .tree .tcols{flex-direction:column;gap:10px;padding-top:0;align-items:center}
+  .tree .tcols:before,.tree .tbranch:before{display:none}
+  .tree .tbranch{padding-top:0}
+  .dia .circ{width:78px;height:78px;font-size:16px}
+  .dia .cap{font-size:16px}
+}
+</style>
+</head>
+<body class="reading">
+<div id="stage"><div id="paper"><img id="pg" src="book-pg02.webp" alt="">
+  <div class="hl line" id="hlLine"></div><div class="hl word" id="hlWord"></div></div></div>
+<div id="top"><span id="tLeft">صفحة ٢</span><span>المقولات العشر — تلخيص الطالب عبد الصمد الداغور</span><button class="idx" id="idxBtn2">الفهرس</button></div>
+<div id="hint"></div>
+<div id="index"><h3>الفهرس</h3><div id="idxItems"></div></div>
+<div id="board"><div id="boardFrame"><div id="boardIn"><div id="cols"><div id="colR"></div><div id="colL"></div></div><div id="treeBox"></div></div></div></div>
+<div id="toast"></div>
+<div id="bar">
+  <div id="row1" dir="ltr">
+    <button class="play" id="play">▶</button>
+    <button data-jump="-300">−5د</button><button data-jump="-30">−30</button>
+    <button data-jump="-10">−10</button><button data-jump="-5">−5</button>
+    <button data-jump="5">+5</button><button data-jump="10">+10</button>
+    <button data-jump="30">+30</button><button data-jump="300">+5د</button>
+      </div>
+  <div id="track"><div id="fill"></div></div>
+  <div id="time" dir="ltr">0:00 / 0:00</div>
+</div>
+<audio id="au" preload="auto"></audio>
+<script src="book-data.js?v=5"></script>
+<script>
+const B = window.BOOK;
+const au=document.getElementById('au'), pg=document.getElementById('pg'), paper=document.getElementById('paper');
+const hlLine=document.getElementById('hlLine'), hlWord=document.getElementById('hlWord');
+const fill=document.getElementById('fill'), timeEl=document.getElementById('time'), playBtn=document.getElementById('play');
+const toast=document.getElementById('toast'), idxItems=document.getElementById('idxItems');
+const hint=document.getElementById('hint'), tLeft=document.getElementById('tLeft');
+let MAXZ=1.25;
+let P=null, total=0;
+
+function fmt(s){s=Math.max(0,Math.floor(s));const m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0');}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function layout(){
+  MAXZ = (window.innerHeight>window.innerWidth)?1.12:1.25;
+  const st=document.getElementById('stage');
+  const aw=(st.clientWidth-16)/MAXZ, ah=(st.clientHeight-16)/MAXZ;
+  let w=aw, h=w*P.h/P.w;
+  if(h>ah){h=ah;w=h*P.w/P.h;}
+  paper.style.width=Math.round(w)+'px'; paper.style.height=Math.round(h)+'px';
+}
+window.addEventListener('resize', ()=>{ layout(); render(au.currentTime||0); });
+
+function loadPage(n){
+  P = B.pages.find(p=>p.n===n) || B.pages[0];
+  pg.src = P.img;
+  total = P.total || 0;
+  au.src = P.segs.length ? ('book-p'+P.n+'.m4a') : '';
+  tLeft.textContent = 'صفحة '+P.n;
+  hint.textContent = P.segs.length ? '' : 'هذه الصفحة بلا صوت بعد';
+  layout();
+  render(0); buildIndex();
+}
+
+function segAt(t){
+  if(!P.segs.length) return null;
+  for(let i=0;i<P.segs.length;i++){ if(t < P.segs[i].s + P.segs[i].d) return P.segs[i]; }
+  return P.segs[P.segs.length-1];
+}
+
+function render(t){
+  const seg = segAt(t);
+  hlLine.classList.remove('on'); hlWord.classList.remove('on'); hlLine.style.display='none'; hlWord.style.display='none';
+  paper.style.transform='scale(1)';
+  if(!seg) return;
+  const L=P.lines[seg.line]; if(!L) return;
+  const pw=paper.clientWidth, ph=paper.clientHeight, sc=pw/P.w, sy=ph/P.h;
+  const padY=Math.max(3,(L.y1-L.y0)*sy*0.30), padX=3;
+  hlLine.style.cssText=`left:${L.x0*sc-padX}px;top:${L.y0*sy-padY}px;width:${(L.x1-L.x0)*sc+2*padX}px;height:${(L.y1-L.y0)*sy+2*padY}px`;
+  hlLine.classList.add('on'); hlLine.style.display='block';
+  const tot=L.words.reduce((a,w)=>a+w.t.length,0)||1;
+  let acc=0,cur=null;
+  for(const w of L.words){ const st=seg.s+seg.d*(acc/tot); if(t>=st) cur=w; acc+=w.t.length; }
+  if(!cur) return;
+  hlWord.style.cssText=`left:${cur.x0*sc-padX}px;top:${cur.y0*sy-padY}px;width:${Math.max(10,(cur.x1-cur.x0)*sc+2*padX)}px;height:${(cur.y1-cur.y0)*sy+2*padY}px`;
+  hlWord.classList.add('on'); hlWord.style.display='block';
+  const prog=Math.min(1,Math.max(0,(t-seg.s)/Math.max(.6,seg.d)));
+  const s=1+0.25*prog, cx=(cur.x0+cur.x1)/2*sc, cy=(cur.y0+cur.y1)/2*sy;
+  const mx=(pw*s-pw)/2, my=(ph*s-ph)/2;
+  const tx=Math.max(-mx,Math.min(mx,(pw/2-cx)*s)), ty=Math.max(-my,Math.min(my,(ph/2-cy)*s));
+  paper.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(3)})`;
+  renderBoard(seg);
+}
+
+
+const board=document.getElementById('board'), colR=document.getElementById('colR'), colL=document.getElementById('colL'), treeBox=document.getElementById('treeBox');
+function renderBoard(seg){
+  const i = seg ? P.segs.indexOf(seg) : -1;
+  if(i < 1 || !P.board){ board.classList.remove('on'); document.body.classList.remove('boardon'); colR.innerHTML=''; colL.innerHTML=''; treeBox.innerHTML=''; return; }
+  board.classList.add('on'); document.body.classList.add('boardon');
+  const items = P.board.filter(b=>b.seg<=i);
+  const R=[], L=[], T=[];
+  items.forEach(b=>{ if(b.k==='h'||b.k==='d') R.push(b); else if(b.k==='g') T.push(b); else L.push(b); });
+  colR.innerHTML = R.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
+  colL.innerHTML = L.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
+  treeBox.innerHTML = T.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
+}
+function tick(){
+  const t=au.currentTime||0;
+  render(t);
+  fill.style.width=(total? (t/total)*100:0)+'%';
+  timeEl.textContent=fmt(t)+' / '+fmt(total);
+  requestAnimationFrame(tick);
+}
+function showToast(x){toast.textContent=x;toast.classList.add('on');clearTimeout(showToast._t);showToast._t=setTimeout(()=>toast.classList.remove('on'),800);}
+
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{
+  const d=parseInt(b.dataset.jump,10);
+  if(!P.segs.length) return;
+  au.currentTime=Math.min(Math.max(0,(au.currentTime||0)+d), total);
+  showToast((d>0?'+':'−')+(Math.abs(d)===300?'٥ دقائق':Math.abs(d)+' ث'));
+}));
+playBtn.addEventListener('click',()=>{ if(!P.segs.length) return;
+  if(au.paused){au.play();playBtn.textContent='❚❚';document.body.classList.remove('paused');}
+  else {au.pause();playBtn.textContent='▶';document.body.classList.add('paused');}
+});
+au.addEventListener('pause',()=>{playBtn.textContent='▶';document.body.classList.add('paused');});
+au.addEventListener('play',()=>{playBtn.textContent='❚❚';document.body.classList.remove('paused');});
+document.getElementById('track').addEventListener('click',ev=>{
+  if(!P.segs.length) return;
+  const r=ev.currentTarget.getBoundingClientRect();
+  au.currentTime=((ev.clientX-r.left)/r.width)*total;
+});
+const idxOpen=()=>{ if(!au.paused) return; document.body.classList.add('paused'); };
+document.getElementById('idxBtn2').addEventListener('click',idxOpen);
+
+function buildIndex(){
+  idxItems.innerHTML='';
+  B.index.forEach(it=>{
+    const el=document.createElement('div');
+    el.className='item'+(it.page===P.n?' now':'')+(it.has?'':' off');
+    el.innerHTML=`<span>${esc(it.label)}</span><small>صفحة ${it.page}${it.has?'':' — بلا صوت'}</small>`;
+    el.addEventListener('click',()=>{ loadPage(it.page); document.body.classList.remove('paused'); });
+    idxItems.appendChild(el);
+  });
+}
+
+window.__page = n => { loadPage(n); };
+window.__setTime = t => { try{au.pause(); au.currentTime=t;}catch(e){} render(t);
+  fill.style.width=(total?(t/total)*100:0)+'%'; timeEl.textContent=fmt(t)+' / '+fmt(total); };
+window.__index = on => document.body.classList.toggle('paused',!!on);
+window.__ready = true;
+
+loadPage(2);
+setTimeout(()=>{layout(); render(au.currentTime||0);}, 400);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
