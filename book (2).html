@@ -55,14 +55,16 @@ body.paused #index{transform:translateY(0)}
   background-image:linear-gradient(rgba(6,14,12,.10),rgba(6,14,12,.10)),url(board-slate3.webp);
   background-size:cover;background-position:center;
   box-shadow:inset 0 0 70px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.35);
-  display:grid;grid-template-rows:1fr auto;gap:4px 0}
-#cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;min-height:0;overflow:hidden}
-#colR,#colL{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+  display:grid;grid-template-rows:1fr auto;gap:4px 0;
+  --bs:19px;--hs:24px;--ts:22px;--ds:19px;--cg:8px;align-content:center}
+#cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;min-height:0;overflow:hidden;align-items:stretch}
+#colR,#colL{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--cg,8px)}
 body.boardon #stage{filter:blur(9px) brightness(.42) saturate(.7)}
 #bar{z-index:60}
-.b{position:relative;color:#f4f1e6;font-size:19px;line-height:1.4;margin:0;
+.b.pending{visibility:hidden}
+.b{position:relative;color:#f4f1e6;font-size:var(--bs);line-height:1.4;margin:0;
   text-shadow:0 0 1px rgba(255,255,255,.30),0 1px 0 rgba(0,0,0,.35)}
-.b-h{color:#fffdf3;font-weight:700;font-size:24px;border-bottom:1px solid rgba(244,241,230,.30);padding-bottom:3px}
+.b-h{color:#fffdf3;font-weight:700;font-size:var(--hs);border-bottom:1px solid rgba(244,241,230,.30);padding-bottom:3px}
 .b-d{color:#f0ede0}
 .b-p{color:#dfe6da}
 .b-e{color:#ffe6a8}
@@ -70,32 +72,26 @@ body.boardon #stage{filter:blur(9px) brightness(.42) saturate(.7)}
 .dia{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0}
 .dia .row{display:flex;align-items:center;gap:14px;direction:rtl}
 .dia .circ{width:92px;height:92px;border:2px solid rgba(255,230,168,.75);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff3cf;text-align:center;line-height:1.2}
-.dia .no{font-size:28px;color:#ff9f8a}
-.dia .cap{font-size:19px;color:#e8e2cf;text-align:center;line-height:1.4}
-.tree{display:flex;flex-direction:column;align-items:center;direction:rtl;color:#f2efe2;font-size:22px;line-height:1.25}
-.tree .troot{font-size:23px;font-weight:700;color:#fffdf3;border:1.5px solid rgba(255,230,168,.6);border-radius:9px;padding:2px 20px;background:rgba(255,230,168,.07)}
+  display:flex;align-items:center;justify-content:center;font-size:var(--ds);color:#fff3cf;text-align:center;line-height:1.2}
+.dia .no{font-size:calc(var(--ds) + 8px);color:#ff9f8a}
+.dia .cap{font-size:var(--ds);color:#e8e2cf;text-align:center;line-height:1.4}
+.tree{display:flex;flex-direction:column;align-items:center;direction:rtl;color:#f2efe2;font-size:var(--ts);line-height:1.25}
+.tree .troot{font-size:calc(var(--ts) + 1px);font-weight:700;color:#fffdf3;border:1.5px solid rgba(255,230,168,.6);border-radius:9px;padding:2px 20px;background:rgba(255,230,168,.07)}
 .tree .stem{width:1.5px;height:11px;background:rgba(255,230,168,.55)}
 .tree .tcols{display:flex;gap:74px;position:relative;padding-top:11px;width:100%;justify-content:center}
 .tree .tcols:before{content:'';position:absolute;top:0;right:15%;left:15%;height:1.5px;background:rgba(255,230,168,.55)}
 .tree .tbranch{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:11px}
 .tree .tbranch:before{content:'';position:absolute;top:0;width:1.5px;height:11px;background:rgba(255,230,168,.55)}
-.tree .tb{font-size:23px;font-weight:700;color:#ffe6a8}
+.tree .tb{font-size:calc(var(--ts) + 1px);font-weight:700;color:#ffe6a8}
 .tree ul{list-style:none;margin:0;padding:0;display:flex;gap:6px 8px}
 .tree li{color:#f2efe2;border:1px dashed rgba(244,241,230,.35);border-radius:6px;padding:0 10px;white-space:nowrap}
 .tree .g3{display:grid;grid-template-columns:repeat(3,auto)}
 @media (orientation:portrait){
-  #cols{grid-template-columns:1fr;gap:6px}
-  .b{font-size:17px}
-  .b-h{font-size:20px}
-  .tree{font-size:18px}
-  .tree .troot{font-size:19px}
-  .tree .tb{font-size:19px}
+  #cols{grid-template-columns:1fr;gap:6px;align-content:start}
   .tree .tcols{flex-direction:column;gap:10px;padding-top:0;align-items:center}
   .tree .tcols:before,.tree .tbranch:before{display:none}
   .tree .tbranch{padding-top:0}
-  .dia .circ{width:78px;height:78px;font-size:16px}
-  .dia .cap{font-size:16px}
+  .dia .circ{width:78px;height:78px}
 }
 </style>
 </head>
@@ -119,7 +115,7 @@ body.boardon #stage{filter:blur(9px) brightness(.42) saturate(.7)}
   <div id="time" dir="ltr">0:00 / 0:00</div>
 </div>
 <audio id="au" preload="auto"></audio>
-<script src="book-data.js"></script>
+<script src="book-data.js?v=5"></script>
 <script>
 const B = window.BOOK;
 const au=document.getElementById('au'), pg=document.getElementById('pg'), paper=document.getElementById('paper');
@@ -190,12 +186,44 @@ function renderBoard(seg){
   const i = seg ? P.segs.indexOf(seg) : -1;
   if(i < 1 || !P.board){ board.classList.remove('on'); document.body.classList.remove('boardon'); colR.innerHTML=''; colL.innerHTML=''; treeBox.innerHTML=''; return; }
   board.classList.add('on'); document.body.classList.add('boardon');
-  const items = P.board.filter(b=>b.seg<=i);
+  const items = P.board;
   const R=[], L=[], T=[];
   items.forEach(b=>{ if(b.k==='h'||b.k==='d') R.push(b); else if(b.k==='g') T.push(b); else L.push(b); });
-  colR.innerHTML = R.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
-  colL.innerHTML = L.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
-  treeBox.innerHTML = T.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
+  const cls=b=>'b b-'+b.k+(b.seg<=i?'':' pending');
+  colR.innerHTML = R.map(b=>'<div class="'+cls(b)+'">'+b.x+'</div>').join('');
+  colL.innerHTML = L.map(b=>'<div class="'+cls(b)+'">'+b.x+'</div>').join('');
+  treeBox.innerHTML = T.map(b=>'<div class="'+cls(b)+'">'+b.x+'</div>').join('');
+  fitBoard();
+}
+function fitBoard(){
+  const bi=document.getElementById('boardIn');
+  const avail=bi.clientHeight-24; if(!avail) return;
+  const k=(window.innerHeight>window.innerWidth)?0.9:1;
+  const apply=s=>{bi.style.setProperty('--bs',(s*k).toFixed(1)+'px');bi.style.setProperty('--hs',((s+5)*k).toFixed(1)+'px');
+    bi.style.setProperty('--ts',((s+3)*k).toFixed(1)+'px');bi.style.setProperty('--ds',(s*k).toFixed(1)+'px');};
+  const colH=el=>{let s=0;const ch=el.children;for(let i=0;i<ch.length;i++){s+=ch[i].getBoundingClientRect().height;}
+    return s+6*Math.max(0,ch.length-1);};
+  const treeH=()=>{const f=treeBox.firstElementChild;return f?f.getBoundingClientRect().height:0;};
+  let bs=19;
+  for(let it=0;it<8;it++){
+    apply(bs);
+    const need=Math.max(colH(colR),colH(colL))+treeH()+6;
+    if(!need) return;
+    const ratio=avail/need;
+    if(Math.abs(ratio-1)<0.03) break;
+    if(ratio>1 && bs>=30) break;
+    if(ratio<1 && bs<=13) break;
+    bs=Math.max(13,Math.min(30,bs*Math.min(1.2,Math.max(0.84,ratio))));
+  }
+  const base=parseFloat(getComputedStyle(bi).getPropertyValue('--ts'))||22;
+  const maxTs=base*1.6;
+  for(let g=0;g<30;g++){
+    const need=Math.max(colH(colR),colH(colL))+treeH()+6;
+    if(avail-need<=2) break;
+    const cur=parseFloat(getComputedStyle(bi).getPropertyValue('--ts'))||base;
+    if(cur>=maxTs) break;
+    bi.style.setProperty('--ts',(cur+1)+'px');
+  }
 }
 function tick(){
   const t=au.currentTime||0;
