@@ -46,36 +46,57 @@ body.paused #index{transform:translateY(0)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (orientation:portrait){#row1{gap:4px}button{padding:6px 7px;font-size:12px}#play{padding:8px 14px}}
 @media (orientation:landscape){:root{--bar:62px}#bar{flex-direction:row;align-items:center;gap:10px;padding:0 12px}#row1{flex:0 0 auto}#track{flex:1}#time{min-width:86px}}
-#board{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:calc(var(--bar) + 14px) 16px calc(var(--bar) + 10px)}
+#board{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:calc(var(--bar) + 8px) 12px calc(var(--bar) + 8px)}
 #board.on{display:flex}
 #boardFrame{position:relative;width:96vw;height:100%;padding:18px;border-radius:16px;
   background-image:url(board-wood3.webp);background-size:cover;background-position:center;background-repeat:no-repeat;
   box-shadow:0 26px 70px rgba(0,0,0,.75)}
-#boardIn{position:relative;width:100%;height:100%;overflow:auto;padding:22px 26px;border-radius:6px;
-  background-image:linear-gradient(rgba(6,14,12,.18),rgba(6,14,12,.18)),url(board-slate3.webp);
+#boardIn{position:relative;width:100%;height:100%;overflow:hidden;padding:12px 24px;border-radius:6px;
+  background-image:linear-gradient(rgba(6,14,12,.10),rgba(6,14,12,.10)),url(board-slate3.webp);
   background-size:cover;background-position:center;
   box-shadow:inset 0 0 70px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.35);
-  display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;align-content:start}
-#colR,#colL{min-width:0}
+  display:grid;grid-template-rows:1fr auto;gap:4px 0}
+#cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;min-height:0;overflow:hidden}
+#colR,#colL{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
 body.boardon #stage{filter:blur(9px) brightness(.42) saturate(.7)}
 #bar{z-index:60}
-.b{position:relative;color:#f4f1e6;font-size:19px;line-height:1.55;margin:0 0 9px;
+.b{position:relative;color:#f4f1e6;font-size:19px;line-height:1.4;margin:0;
   text-shadow:0 0 1px rgba(255,255,255,.30),0 1px 0 rgba(0,0,0,.35)}
-.b-h{color:#fffdf3;font-weight:700;font-size:22px;border-bottom:1px solid rgba(244,241,230,.30);padding-bottom:4px;margin-top:6px}
+.b-h{color:#fffdf3;font-weight:700;font-size:24px;border-bottom:1px solid rgba(244,241,230,.30);padding-bottom:3px}
 .b-d{color:#f0ede0}
 .b-p{color:#dfe6da}
 .b-e{color:#ffe6a8}
-.b-g{color:#ffe6a8;padding:2px 0}
-.dia{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 10px}
-.dia .row{display:flex;align-items:center;gap:10px;direction:rtl}
-.dia .circ{width:74px;height:74px;border:2px solid rgba(255,230,168,.75);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff3cf;text-align:center;line-height:1.2}
-.dia .no{font-size:22px;color:#ff9f8a}
-.dia .cap{font-size:15px;color:#e8e2cf;text-align:center}
-.tree{display:flex;gap:12px;direction:rtl;font-size:12.5px;line-height:1.32;color:#f0ede0}
-.tree ul{margin:2px 0 0;padding-inline-start:10px;list-style:none;border-inline-start:1px solid rgba(244,241,230,.35)}
-.tree .root{color:#fffdf3;font-weight:700;border:none;padding:0;font-size:13px}
-@media (orientation:portrait){#boardIn{grid-template-columns:1fr;gap:4px}}
+.b-g{color:#ffe6a8;padding:0}
+.dia{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0}
+.dia .row{display:flex;align-items:center;gap:14px;direction:rtl}
+.dia .circ{width:92px;height:92px;border:2px solid rgba(255,230,168,.75);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff3cf;text-align:center;line-height:1.2}
+.dia .no{font-size:28px;color:#ff9f8a}
+.dia .cap{font-size:19px;color:#e8e2cf;text-align:center;line-height:1.4}
+.tree{display:flex;flex-direction:column;align-items:center;direction:rtl;color:#f2efe2;font-size:22px;line-height:1.25}
+.tree .troot{font-size:23px;font-weight:700;color:#fffdf3;border:1.5px solid rgba(255,230,168,.6);border-radius:9px;padding:2px 20px;background:rgba(255,230,168,.07)}
+.tree .stem{width:1.5px;height:11px;background:rgba(255,230,168,.55)}
+.tree .tcols{display:flex;gap:74px;position:relative;padding-top:11px;width:100%;justify-content:center}
+.tree .tcols:before{content:'';position:absolute;top:0;right:15%;left:15%;height:1.5px;background:rgba(255,230,168,.55)}
+.tree .tbranch{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:11px}
+.tree .tbranch:before{content:'';position:absolute;top:0;width:1.5px;height:11px;background:rgba(255,230,168,.55)}
+.tree .tb{font-size:23px;font-weight:700;color:#ffe6a8}
+.tree ul{list-style:none;margin:0;padding:0;display:flex;gap:6px 8px}
+.tree li{color:#f2efe2;border:1px dashed rgba(244,241,230,.35);border-radius:6px;padding:0 10px;white-space:nowrap}
+.tree .g3{display:grid;grid-template-columns:repeat(3,auto)}
+@media (orientation:portrait){
+  #cols{grid-template-columns:1fr;gap:6px}
+  .b{font-size:17px}
+  .b-h{font-size:20px}
+  .tree{font-size:18px}
+  .tree .troot{font-size:19px}
+  .tree .tb{font-size:19px}
+  .tree .tcols{flex-direction:column;gap:10px;padding-top:0;align-items:center}
+  .tree .tcols:before,.tree .tbranch:before{display:none}
+  .tree .tbranch{padding-top:0}
+  .dia .circ{width:78px;height:78px;font-size:16px}
+  .dia .cap{font-size:16px}
+}
 </style>
 </head>
 <body class="reading">
@@ -84,7 +105,7 @@ body.boardon #stage{filter:blur(9px) brightness(.42) saturate(.7)}
 <div id="top"><span id="tLeft">صفحة ٢</span><span>المقولات العشر — تلخيص الطالب عبد الصمد الداغور</span><button class="idx" id="idxBtn2">الفهرس</button></div>
 <div id="hint"></div>
 <div id="index"><h3>الفهرس</h3><div id="idxItems"></div></div>
-<div id="board"><div id="boardFrame"><div id="boardIn"><div id="colR"></div><div id="colL"></div></div></div></div>
+<div id="board"><div id="boardFrame"><div id="boardIn"><div id="cols"><div id="colR"></div><div id="colL"></div></div><div id="treeBox"></div></div></div></div>
 <div id="toast"></div>
 <div id="bar">
   <div id="row1" dir="ltr">
@@ -164,16 +185,17 @@ function render(t){
 }
 
 
-const board=document.getElementById('board'), colR=document.getElementById('colR'), colL=document.getElementById('colL');
+const board=document.getElementById('board'), colR=document.getElementById('colR'), colL=document.getElementById('colL'), treeBox=document.getElementById('treeBox');
 function renderBoard(seg){
   const i = seg ? P.segs.indexOf(seg) : -1;
-  if(i < 1 || !P.board){ board.classList.remove('on'); document.body.classList.remove('boardon'); colR.innerHTML=''; colL.innerHTML=''; return; }
+  if(i < 1 || !P.board){ board.classList.remove('on'); document.body.classList.remove('boardon'); colR.innerHTML=''; colL.innerHTML=''; treeBox.innerHTML=''; return; }
   board.classList.add('on'); document.body.classList.add('boardon');
   const items = P.board.filter(b=>b.seg<=i);
-  const R=[], L=[];
-  items.forEach(b=>{ (b.k==='h'||b.k==='d' ? R : L).push(b); });
+  const R=[], L=[], T=[];
+  items.forEach(b=>{ if(b.k==='h'||b.k==='d') R.push(b); else if(b.k==='g') T.push(b); else L.push(b); });
   colR.innerHTML = R.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
   colL.innerHTML = L.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
+  treeBox.innerHTML = T.map(b=>'<div class="b b-'+b.k+'">'+b.x+'</div>').join('');
 }
 function tick(){
   const t=au.currentTime||0;
