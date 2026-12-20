@@ -14,12 +14,13 @@ html,body{margin:0;height:100%;background:#0a0f0e;color:#eee;font-family:"Amiri"
 #stage{position:fixed;inset:0 0 var(--bar) 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #paper{position:relative;transform-origin:center center;transition:transform .6s cubic-bezier(.25,.7,.3,1),filter .45s ease;will-change:transform,filter}
 #paper img{width:100%;height:100%;display:block;border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
-.hl{position:absolute;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .2s}
-.hl.line{background:rgba(127,216,196,.22);box-shadow:inset 0 0 0 1px rgba(127,216,196,.38)}
-.hl.word{background:rgba(47,191,160,.55);box-shadow:inset 0 0 0 1px rgba(20,120,100,.75)}
-body.reading .hl.on{opacity:1 !important}
+.hl{position:absolute;border-radius:4px;pointer-events:none;display:none}
+.hl.line{background:rgba(255,214,102,.38);box-shadow:inset 0 0 0 1px rgba(214,168,40,.45);border-radius:4px}
+.hl.word{background:rgba(176,112,16,.55);box-shadow:inset 0 -2px 0 rgba(120,72,6,.95);border-radius:3px}
+
 #hint{position:fixed;inset:auto 0 var(--bar) 0;text-align:center;color:#7e9a92;font-size:14px;padding:6px}
-#top{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;padding:8px 12px;font-size:13px;color:#8fa79f;z-index:20;pointer-events:none}
+#top{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:13px;color:#8fa79f;z-index:20;pointer-events:none}
+#top .idx{pointer-events:auto;margin-inline-start:auto;background:rgba(255,210,122,.18);border:1px solid rgba(255,210,122,.4);color:#ffe6b8;border-radius:9px;padding:6px 12px;font-family:inherit;font-size:13px;cursor:pointer}
 #index{position:fixed;inset:0 0 var(--bar) 0;background:rgba(6,10,9,.95);transform:translateY(-102%);
   transition:transform .3s ease;z-index:40;display:flex;flex-direction:column;padding:14px 16px;overflow:auto}
 body.paused #index{transform:translateY(0)}
@@ -49,7 +50,7 @@ body.paused #index{transform:translateY(0)}
 <body class="reading">
 <div id="stage"><div id="paper"><img id="pg" src="book-pg02.webp" alt="">
   <div class="hl line" id="hlLine"></div><div class="hl word" id="hlWord"></div></div></div>
-<div id="top"><span id="tLeft">صفحة ٢</span><span>المقولات العشر — تلخيص الطالب عبد الصمد الداغور</span></div>
+<div id="top"><span id="tLeft">صفحة ٢</span><span>المقولات العشر — تلخيص الطالب عبد الصمد الداغور</span><button class="idx" id="idxBtn2">الفهرس</button></div>
 <div id="hint"></div>
 <div id="index"><h3>الفهرس</h3><div id="idxItems"></div></div>
 <div id="toast"></div>
@@ -60,13 +61,12 @@ body.paused #index{transform:translateY(0)}
     <button data-jump="-10">−10</button><button data-jump="-5">−5</button>
     <button data-jump="5">+5</button><button data-jump="10">+10</button>
     <button data-jump="30">+30</button><button data-jump="300">+5د</button>
-    <button class="idx" id="idxBtn">الفهرس</button>
-  </div>
+      </div>
   <div id="track"><div id="fill"></div></div>
   <div id="time" dir="ltr">0:00 / 0:00</div>
 </div>
 <audio id="au" preload="auto"></audio>
-<script src="book-data.js"></script>
+<script src="book-data.js?v=202612200220"></script>
 <script>
 const B = window.BOOK;
 const au=document.getElementById('au'), pg=document.getElementById('pg'), paper=document.getElementById('paper');
@@ -108,19 +108,20 @@ function segAt(t){
 
 function render(t){
   const seg = segAt(t);
-  hlLine.classList.remove('on'); hlWord.classList.remove('on'); hlLine.style.opacity=0; hlWord.style.opacity=0;
+  hlLine.classList.remove('on'); hlWord.classList.remove('on'); hlLine.style.display='none'; hlWord.style.display='none';
   paper.style.transform='scale(1)';
   if(!seg) return;
   const L=P.lines[seg.line]; if(!L) return;
   const pw=paper.clientWidth, ph=paper.clientHeight, sc=pw/P.w, sy=ph/P.h;
-  hlLine.style.cssText=`left:${L.x0*sc}px;top:${L.y0*sy}px;width:${(L.x1-L.x0)*sc}px;height:${(L.y1-L.y0)*sy}px`;
-  hlLine.classList.add('on'); hlLine.style.opacity=1;
+  const padY=Math.max(3,(L.y1-L.y0)*sy*0.30), padX=3;
+  hlLine.style.cssText=`left:${L.x0*sc-padX}px;top:${L.y0*sy-padY}px;width:${(L.x1-L.x0)*sc+2*padX}px;height:${(L.y1-L.y0)*sy+2*padY}px`;
+  hlLine.classList.add('on'); hlLine.style.display='block';
   const tot=L.words.reduce((a,w)=>a+w.t.length,0)||1;
   let acc=0,cur=null;
   for(const w of L.words){ const st=seg.s+seg.d*(acc/tot); if(t>=st) cur=w; acc+=w.t.length; }
   if(!cur) return;
-  hlWord.style.cssText=`left:${cur.x0*sc}px;top:${cur.y0*sy}px;width:${Math.max(9,(cur.x1-cur.x0)*sc)}px;height:${(cur.y1-cur.y0)*sy}px`;
-  hlWord.classList.add('on'); hlWord.style.opacity=1;
+  hlWord.style.cssText=`left:${cur.x0*sc-padX}px;top:${cur.y0*sy-padY}px;width:${Math.max(10,(cur.x1-cur.x0)*sc+2*padX)}px;height:${(cur.y1-cur.y0)*sy+2*padY}px`;
+  hlWord.classList.add('on'); hlWord.style.display='block';
   const prog=Math.min(1,Math.max(0,(t-seg.s)/Math.max(.6,seg.d)));
   const s=1+0.25*prog, cx=(cur.x0+cur.x1)/2*sc, cy=(cur.y0+cur.y1)/2*sy;
   const mx=(pw*s-pw)/2, my=(ph*s-ph)/2;
@@ -154,7 +155,8 @@ document.getElementById('track').addEventListener('click',ev=>{
   const r=ev.currentTarget.getBoundingClientRect();
   au.currentTime=((ev.clientX-r.left)/r.width)*total;
 });
-document.getElementById('idxBtn').addEventListener('click',()=>{ if(!au.paused) return; document.body.classList.add('paused'); });
+const idxOpen=()=>{ if(!au.paused) return; document.body.classList.add('paused'); };
+document.getElementById('idxBtn2').addEventListener('click',idxOpen);
 
 function buildIndex(){
   idxItems.innerHTML='';
