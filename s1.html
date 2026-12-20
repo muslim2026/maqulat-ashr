@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:#0d1211;color:#eee;
 #paperWrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   transition:filter .5s ease, transform .8s cubic-bezier(.22,.61,.36,1);will-change:transform,filter}
 #paper{position:relative;transform-origin:center center;
-  transition:transform .85s cubic-bezier(.22,.61,.36,1);will-change:transform}
+  transition:transform .55s cubic-bezier(.25,.7,.3,1);will-change:transform}
 #paper img{display:block;height:100%;width:auto;box-shadow:0 24px 60px rgba(0,0,0,.55);border-radius:3px}
 .hl{position:absolute;border-radius:5px;pointer-events:none;opacity:0;transition:opacity .25s ease}
 .hl.line{background:rgba(127,216,196,.22);box-shadow:inset 0 0 0 1px rgba(127,216,196,.35)}
@@ -138,7 +138,7 @@ let playT = 0, lastNow = 0;
 /* ---------- layout: fit page to stage height ---------- */
 function layout(){
   const stage = document.getElementById('stage');
-  const h = stage.clientHeight - 20;
+  const h = stage.clientHeight - 28;
   pg.style.height = h + 'px';
   pg.style.width = 'auto';
   const w = pg.clientWidth || (h*pageW/pageH);
@@ -209,7 +209,7 @@ function render(t){
       hlWord.style.left = (w.x0*sc)+'px'; hlWord.style.top = (w.y0*sy)+'px';
       hlWord.style.width = Math.max(10,(w.x1-w.x0)*sc)+'px'; hlWord.style.height = ((w.y1-w.y0)*sy)+'px';
       hlWord.classList.add('on');
-      zoomTo(L, sc, sy);
+      zoomTo(L, sc, sy, cur.w, Math.min(1, Math.max(0, (t - seg.s) / Math.max(0.6, seg.d))));
     } else { hlWord.classList.remove('on'); }
   } else {
     hlLine.classList.remove('on'); hlWord.classList.remove('on');
@@ -224,13 +224,19 @@ function render(t){
 }
 
 /* ---------- zoom: follow the line being read ---------- */
-function zoomTo(L, sc, sy){
-  if (!L){ paper.style.transform = 'scale(1) translate(0,0)'; return; }
+function zoomTo(L, sc, sy, word, prog){
+  if (!L){ paper.style.transform = 'translate(0px,0px) scale(1)'; return; }
   const pw = paper.clientWidth, ph = paper.clientHeight;
-  const cy = (L.y0 + L.y1)/2 * sy;
-  const k = Math.min(1.5, Math.max(1.1, (ph*0.11) / ((L.y1-L.y0)*sy)));
-  const dy = (ph/2 - cy) * k / ph * ph;      // px shift after scale, approximated
-  paper.style.transform = `translateY(${(-(cy - ph/2) * (k-1) / k).toFixed(1)}px) scale(${k.toFixed(3)})`;
+  let cx, cy, s;
+  if (word){
+    s = 1.50 + 0.40 * (prog || 0);
+    cx = (word.x0+word.x1)/2 * sc; cy = (word.y0+word.y1)/2 * sy;
+  } else {
+    s = 1.6;
+    cx = (L.x0+L.x1)/2 * sc; cy = (L.y0+L.y1)/2 * sy;
+  }
+  const tx = (pw/2 - cx) * s, ty = (ph/2 - cy) * s;
+  paper.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(3)})`;
 }
 
 /* ---------- controls ---------- */
