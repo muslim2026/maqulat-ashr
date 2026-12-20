@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المقولات العشر — القسم الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood1:#7a5330; --wood2:#5a3a1e; --wood3:#3f2712;
+  --slate1:#243430; --slate2:#1a2724; --slate3:#101a18;
+  --chalk:#f4f1e6; --chalk-dim:#cfd6cc;
+  --amber:#ffd27a;
+  --line:#7fd8c4; --word:#2fbfa0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0d1211;color:#eee;
+  font-family:"Amiri","Noto Naskh Arabic",serif;overflow:hidden}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;inset:0 0 78px 0;overflow:hidden;background:#0d1211}
+#paperWrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transition:filter .5s ease, transform .8s cubic-bezier(.22,.61,.36,1);will-change:transform,filter}
+#paper{position:relative;transform-origin:center center;
+  transition:transform .85s cubic-bezier(.22,.61,.36,1);will-change:transform}
+#paper img{display:block;height:100%;width:auto;box-shadow:0 24px 60px rgba(0,0,0,.55);border-radius:3px}
+.hl{position:absolute;border-radius:5px;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.hl.line{background:rgba(127,216,196,.22);box-shadow:inset 0 0 0 1px rgba(127,216,196,.35)}
+.hl.word{background:rgba(47,191,160,.55);box-shadow:inset 0 0 0 1px rgba(20,120,100,.7)}
+body.reading .hl.line.on,body.reading .hl.word.on{opacity:1}
+body.board #paperWrap{filter:blur(14px) brightness(.45) saturate(.7);transform:scale(1.04)}
+
+/* ---------- board ---------- */
+#boardLayer{position:fixed;inset:0 0 78px 0;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .55s ease;padding:22px}
+body.board #boardLayer{opacity:1;pointer-events:auto}
+#board{position:relative;width:min(1180px,96%);height:100%;display:flex;flex-direction:column;justify-content:center;border-radius:10px;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.055),rgba(255,255,255,0) 60%),
+    radial-gradient(80% 60% at 20% 90%,rgba(255,255,255,.035),rgba(0,0,0,0) 70%),
+    linear-gradient(160deg,var(--slate1),var(--slate2) 45%,var(--slate3));
+  box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+  border:14px solid transparent;
+  border-image:linear-gradient(150deg,var(--wood1),var(--wood2) 40%,var(--wood3)) 1;
+  padding:34px 44px 30px;overflow:hidden}
+#board:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:7px 7px,13px 13px;background-position:0 0,4px 6px;opacity:.5;mix-blend-mode:screen}
+#board:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:12px;
+  background:linear-gradient(180deg,#4a2f18,#2d1a0b);border-radius:0 0 8px 8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#chalk{position:relative;z-index:2;color:var(--chalk);font-size:34px;line-height:1.85;
+  text-shadow:0 0 1px rgba(255,255,255,.45),0 0 12px rgba(255,255,255,.06)}
+.bh{font-family:"Aref Ruqaa",serif;font-size:46px;color:#fff;margin:0 0 18px;
+  padding-bottom:8px;border-bottom:2px dashed rgba(255,255,255,.18)}
+.brow{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
+.brow .dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;margin-top:16px;
+  background:rgba(255,255,255,.75);box-shadow:0 0 8px rgba(255,255,255,.35)}
+.brow p{margin:0}
+.dia{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.dia span{border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:2px 16px;font-size:29px}
+.ex{margin:0 0 16px;padding:10px 18px;border-right:4px solid rgba(255,210,122,.75);
+  background:rgba(255,210,122,.07);border-radius:8px}
+.sum{margin:16px 0 0;padding-top:10px;border-top:2px solid rgba(255,255,255,.16);
+  color:var(--amber);font-size:30px}
+.cursor{display:inline-block;width:12px;height:26px;background:rgba(255,255,255,.8);
+  vertical-align:-4px;margin-inline-start:4px;animation:blink 1s steps(2) infinite;border-radius:2px}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- bar ---------- */
+#bar{position:fixed;inset:auto 0 0 0;height:78px;background:linear-gradient(180deg,#141b19,#0b100f);
+  border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;padding:0 16px}
+#bar button{background:rgba(255,255,255,.07);color:#eaeae2;border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:9px 12px;font-family:inherit;font-size:15px;cursor:pointer;min-width:44px;
+  transition:background .15s,transform .1s}
+#bar button:hover{background:rgba(255,255,255,.14)}
+#bar button:active{transform:scale(.96)}
+#bar button.play{background:var(--word);color:#04211b;border-color:transparent;font-weight:700;min-width:56px}
+#bar .jump{font-size:14px;letter-spacing:.3px}
+#track{flex:1;height:8px;background:rgba(255,255,255,.12);border-radius:99px;position:relative;cursor:pointer;margin:0 6px}
+#fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#2fbfa0,#7fd8c4);border-radius:99px}
+#knob{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;margin-left:-8px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5);left:0}
+#time{font-variant-numeric:tabular-nums;font-size:14px;color:#b9c2bd;min-width:104px;text-align:center}
+#toast{position:fixed;left:50%;top:26px;transform:translate(-50%,-16px);background:rgba(12,20,18,.92);
+  color:#eafff7;border:1px solid rgba(127,216,196,.45);padding:9px 20px;border-radius:99px;font-size:18px;
+  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#title{position:absolute;top:14px;right:18px;color:#8fa79f;font-size:15px;z-index:3}
+</style>
+</head>
+<body class="reading">
+<div id="stage">
+  <div id="title">المقولات العشر — تلخيص الطالب عبد الصمد الداغور</div>
+  <div id="paperWrap"><div id="paper"><img id="pg" src="s1-page.webp" alt="">
+    <div class="hl line" id="hlLine"></div><div class="hl word" id="hlWord"></div>
+  </div></div>
+</div>
+
+<div id="boardLayer"><div id="board"><div id="chalk"></div></div></div>
+
+<div id="toast"></div>
+
+<div id="bar" dir="ltr">
+  <button class="play" id="play">▶</button>
+  <button class="jump" data-jump="-300">−5m</button>
+  <button class="jump" data-jump="-30">−30s</button>
+  <button class="jump" data-jump="-10">−10s</button>
+  <button class="jump" data-jump="-5">−5s</button>
+  <div id="track"><div id="fill"></div><div id="knob"></div></div>
+  <button class="jump" data-jump="5">+5s</button>
+  <button class="jump" data-jump="10">+10s</button>
+  <button class="jump" data-jump="30">+30s</button>
+  <button class="jump" data-jump="300">+5m</button>
+  <div id="time">٠:٠٠ / ٠:٠٠</div>
+  <button id="speed">١×</button>
+</div>
+
+<audio id="au" src="s1.m4a" preload="auto"></audio>
+<script src="s1-data.js"></script>
+<script>
+const D = window.S1;
+const au = document.getElementById('au');
+const pg = document.getElementById('pg');
+const paper = document.getElementById('paper');
+const hlLine = document.getElementById('hlLine'), hlWord = document.getElementById('hlWord');
+const chalk = document.getElementById('chalk');
+const fill = document.getElementById('fill'), knob = document.getElementById('knob');
+const timeEl = document.getElementById('time'), playBtn = document.getElementById('play');
+const toast = document.getElementById('toast');
+
+let S = D.segs, lines = D.lines, pageW = D.page.w, pageH = D.page.h;
+let playT = 0, lastNow = 0;
+
+/* ---------- layout: fit page to stage height ---------- */
+function layout(){
+  const stage = document.getElementById('stage');
+  const h = stage.clientHeight - 20;
+  pg.style.height = h + 'px';
+  pg.style.width = 'auto';
+  const w = pg.clientWidth || (h*pageW/pageH);
+  paper.style.height = h + 'px';
+  paper.style.width = w + 'px';
+}
+window.addEventListener('resize', layout);
+
+/* ---------- timing ---------- */
+function segAt(t){
+  for (let i=0;i<S.length;i++){ if (t < S[i].s + S[i].d) return i; }
+  return S.length-1;
+}
+function wordTimes(seg){
+  // char-proportional inside the line
+  const L = lines[seg.line]; if(!L) return [];
+  const total = L.words.reduce((a,w)=>a+w.t.length,0) || 1;
+  let acc = 0, out = [];
+  for (const w of L.words){
+    out.push({start: seg.s + seg.d*(acc/total), w});
+    acc += w.t.length;
+  }
+  return out;
+}
+
+/* ---------- board ---------- */
+function boardHTML(items, t){
+  let head='', body='', sum='';
+  for (const it of items){
+    if (it.at > t) break;
+    const rev = Math.min(1, (t - it.at)/0.85);
+    const cut = rev>=1 ? it.text : it.text.slice(0, Math.max(1, Math.floor(it.text.length*rev)));
+    const cur = rev<1 ? '<span class="cursor"></span>' : '';
+    if (it.kind==='heading') head = `<div class="bh">${esc(cut)}${cur}</div>`;
+    else if (it.kind==='diagram'){
+      const parts = cut.split('←').map(s=>s.trim()).filter(Boolean);
+      body += `<div class="dia">${parts.map(p=>`<span>${esc(p)}</span>`).join('<span style="border:none">←</span>')}${cur}</div>`;
+    }
+    else if (it.kind==='example') body += `<div class="ex">${esc(cut)}${cur}</div>`;
+    else if (it.kind==='summary') sum = `<div class="sum">${esc(cut)}${cur}</div>`;
+    else body += `<div class="brow"><span class="dot"></span><p>${esc(cut)}${cur}</p></div>`;
+  }
+  return head + body + sum;
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ---------- main render ---------- */
+function render(t){
+  const i = segAt(t), seg = S[i];
+  const inRead = seg.kind === 'read';
+
+  document.body.classList.toggle('reading', inRead);
+  document.body.classList.toggle('board', !inRead);
+
+  if (inRead && seg.line != null){
+    const L = lines[seg.line];
+    const sc = paper.clientWidth / pageW, sy = paper.clientHeight / pageH;
+    // line rect
+    hlLine.style.left = (L.x0*sc)+'px'; hlLine.style.top = (L.y0*sy)+'px';
+    hlLine.style.width = ((L.x1-L.x0)*sc)+'px'; hlLine.style.height = ((L.y1-L.y0)*sy)+'px';
+    hlLine.classList.add('on');
+    // current word
+    const wt = wordTimes(seg);
+    let cur = null;
+    for (const x of wt){ if (t >= x.start) cur = x; }
+    if (cur){
+      const w = cur.w;
+      hlWord.style.left = (w.x0*sc)+'px'; hlWord.style.top = (w.y0*sy)+'px';
+      hlWord.style.width = Math.max(10,(w.x1-w.x0)*sc)+'px'; hlWord.style.height = ((w.y1-w.y0)*sy)+'px';
+      hlWord.classList.add('on');
+      zoomTo(L, sc, sy);
+    } else { hlWord.classList.remove('on'); }
+  } else {
+    hlLine.classList.remove('on'); hlWord.classList.remove('on');
+    zoomTo(null);
+  }
+
+  // board
+  if (!inRead){
+    const items = D.board.filter(b => b.part === seg.part);
+    chalk.innerHTML = boardHTML(items, t);
+  }
+}
+
+/* ---------- zoom: follow the line being read ---------- */
+function zoomTo(L, sc, sy){
+  if (!L){ paper.style.transform = 'scale(1) translate(0,0)'; return; }
+  const pw = paper.clientWidth, ph = paper.clientHeight;
+  const cy = (L.y0 + L.y1)/2 * sy;
+  const k = Math.min(1.5, Math.max(1.1, (ph*0.11) / ((L.y1-L.y0)*sy)));
+  const dy = (ph/2 - cy) * k / ph * ph;      // px shift after scale, approximated
+  paper.style.transform = `translateY(${(-(cy - ph/2) * (k-1) / k).toFixed(1)}px) scale(${k.toFixed(3)})`;
+}
+
+/* ---------- controls ---------- */
+function fmt(s){ s=Math.max(0,Math.floor(s)); const m=Math.floor(s/60); return m+':'+String(s%60).padStart(2,'0'); }
+function tick(){
+  const t = au.currentTime || 0;
+  playT = t;
+  render(t);
+  const pct = (t/D.total)*100;
+  fill.style.width = pct+'%'; knob.style.left = pct+'%';
+  timeEl.textContent = fmt(t)+' / '+fmt(D.total);
+  requestAnimationFrame(tick);
+}
+function showToast(txt){ toast.textContent = txt; toast.classList.add('on'); clearTimeout(showToast._t); showToast._t=setTimeout(()=>toast.classList.remove('on'),900); }
+
+document.querySelectorAll('[data-jump]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const d = parseInt(b.dataset.jump,10);
+    const t = Math.min(Math.max(0,(au.currentTime||0)+d), D.total);
+    au.currentTime = t;
+    showToast((d>0?'+':'−') + (Math.abs(d)===300?'٥ دقائق':(Math.abs(d)===30?'٣٠ ثانية':(Math.abs(d)===10?'١٠ ثوان':'٥ ثوان'))));
+    render(t);
+  });
+});
+playBtn.addEventListener('click', ()=>{
+  if (au.paused){ au.play(); playBtn.textContent='❚❚'; } else { au.pause(); playBtn.textContent='▶'; }
+});
+const SPEEDS=[1,0.85,1.15]; let si=0;
+document.getElementById('speed').addEventListener('click',(e)=>{
+  si=(si+1)%SPEEDS.length; au.playbackRate=SPEEDS[si];
+  e.target.textContent = SPEEDS[si]===1?'١×':(SPEEDS[si]===0.85?'٠٫٨٥×':'١٫١٥×');
+});
+document.getElementById('track').addEventListener('click',(ev)=>{
+  const r=ev.currentTarget.getBoundingClientRect();
+  const x=(ev.clientX-r.left)/r.width;
+  au.currentTime = x*D.total;
+});
+
+/* ---------- deterministic hook for capture ---------- */
+window.__setTime = (t)=>{ try{au.pause(); au.currentTime=t;}catch(e){} render(t);
+  const pct=(t/D.total)*100; fill.style.width=pct+'%'; knob.style.left=pct+'%';
+  timeEl.textContent = fmt(t)+' / '+fmt(D.total); };
+window.__jump = (d)=>{ const b=document.querySelector(`[data-jump="${d}"]`); b && b.click(); };
+window.__ready = true;
+
+layout();
+au.addEventListener('loadedmetadata', ()=>{ layout(); render(0); });
+setTimeout(()=>{layout(); render(au.currentTime||0);}, 300);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
